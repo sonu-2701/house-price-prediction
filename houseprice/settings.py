@@ -27,10 +27,11 @@ DEBUG = True
 
 import os
 
-ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS",
-    "127.0.0.1,localhost,house-price-prediction-1-2y3u.onrender.com"
-).split(",")
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "house-price-prediction-1-2y3u.onrender.com",
+]
 # Application definition
 
 INSTALLED_APPS = [
