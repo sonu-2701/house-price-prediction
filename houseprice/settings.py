@@ -25,9 +25,12 @@ SECRET_KEY = 'django-insecure-ngqwil!i!$iq*fsp7k*dtrahb+sclbqkij0#%t&#92*+3y3$4j
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+import os
 
-
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost,house-price-prediction-1-2y3u.onrender.com"
+).split(",")
 # Application definition
 
 INSTALLED_APPS = [
