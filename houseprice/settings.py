@@ -27,11 +27,7 @@ DEBUG = True
 
 import os
 
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    "house-price-prediction-1-2y3u.onrender.com",
-]
+ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
