@@ -1,0 +1,456 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+    body{
+        background: linear-gradient(
+            135deg,
+            #0f172a,
+            #1e3a8a,
+            #2563eb
+        );
+        overflow-x: hidden;
+    }
+
+    /* MAIN WRAPPER */
+
+    .login-wrapper{
+
+        min-height: 90vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        padding: 40px 15px;
+    }
+
+    /* BACKGROUND CIRCLES */
+
+    .bg-circle{
+
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(90px);
+
+        opacity: 0.25;
+
+        z-index: 0;
+    }
+
+    .circle1{
+
+        width: 260px;
+        height: 260px;
+
+        background: #f59e0b;
+
+        top: 5%;
+        left: 10%;
+    }
+
+    .circle2{
+
+        width: 320px;
+        height: 320px;
+
+        background: #3b82f6;
+
+        bottom: 5%;
+        right: 10%;
+    }
+
+    /* LOGIN CARD */
+
+    .login-card{
+
+        width: 100%;
+        max-width: 500px;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(18px);
+
+        border-radius: 30px;
+
+        padding: 45px;
+
+        border: 1px solid rgba(255,255,255,0.18);
+
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+
+        color: white;
+
+        position: relative;
+
+        z-index: 2;
+
+        animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn{
+
+        from{
+
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to{
+
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    /* ICON */
+
+    .login-icon{
+
+        width: 100px;
+        height: 100px;
+
+        background: linear-gradient(
+            135deg,
+            #f59e0b,
+            #2563eb
+        );
+
+        margin: auto;
+        margin-bottom: 25px;
+
+        border-radius: 50%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 42px;
+
+        color: white;
+
+        box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+    }
+
+    /* TITLE */
+
+    .login-title{
+
+        text-align: center;
+
+        font-size: 40px;
+
+        font-weight: 700;
+
+        margin-bottom: 10px;
+    }
+
+    .login-subtitle{
+
+        text-align: center;
+
+        color: rgba(255,255,255,0.75);
+
+        margin-bottom: 35px;
+
+        font-size: 15px;
+    }
+
+    /* INPUTS */
+
+    .input-group{
+
+        overflow: hidden;
+
+        border-radius: 15px;
+    }
+
+    .input-group-text{
+
+        background: rgba(255,255,255,0.15);
+
+        border: none;
+
+        color: white;
+
+        padding: 14px 18px;
+    }
+
+    .form-control{
+
+        border: none;
+
+        background: rgba(255,255,255,0.12);
+
+        color: white;
+
+        padding: 14px;
+
+        font-size: 15px;
+    }
+
+    .form-control::placeholder{
+
+        color: rgba(255,255,255,0.6);
+    }
+
+    .form-control:focus{
+
+        background: rgba(255,255,255,0.18);
+
+        color: white;
+
+        box-shadow: none;
+    }
+
+    /* BUTTON */
+
+    .login-btn{
+
+        width: 100%;
+
+        border: none;
+
+        border-radius: 15px;
+
+        padding: 14px;
+
+        font-size: 17px;
+
+        font-weight: 600;
+
+        background: linear-gradient(
+            135deg,
+            #f59e0b,
+            #2563eb
+        );
+
+        color: white;
+
+        transition: 0.3s ease;
+    }
+
+    .login-btn:hover{
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+    }
+
+    /* EXTRA LINKS */
+
+    .extra-links{
+
+        display: flex;
+
+        justify-content: space-between;
+
+        margin-top: 18px;
+
+        font-size: 14px;
+    }
+
+    .extra-links a{
+
+        color: rgba(255,255,255,0.8);
+
+        text-decoration: none;
+
+        transition: 0.3s;
+    }
+
+    .extra-links a:hover{
+
+        color: #facc15;
+    }
+
+    /* REGISTER */
+
+    .register-link{
+
+        text-align: center;
+
+        margin-top: 28px;
+
+        color: rgba(255,255,255,0.8);
+
+        font-size: 15px;
+    }
+
+    .register-link a{
+
+        color: #facc15;
+
+        text-decoration: none;
+
+        font-weight: 600;
+    }
+
+    .register-link a:hover{
+
+        text-decoration: underline;
+    }
+
+    /* ALERT */
+
+    .alert{
+
+        border-radius: 14px;
+
+        background: rgba(239,68,68,0.15);
+
+        border: 1px solid rgba(239,68,68,0.3);
+
+        color: white;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+        .login-card{
+
+            padding: 35px 25px;
+        }
+
+        .login-title{
+
+            font-size: 32px;
+        }
+
+    }
+
+</style>
+
+
+<!-- LOGIN SECTION -->
+<div class="container login-wrapper">
+
+    <!-- BACKGROUND EFFECT -->
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+
+    <!-- CARD -->
+    <div class="login-card">
+
+        <!-- ICON -->
+        <div class="login-icon">
+
+            <i class="bi bi-house-door-fill"></i>
+
+        </div>
+
+        <!-- TITLE -->
+        <h2 class="login-title">
+
+            Welcome Back
+
+        </h2>
+
+        <!-- SUBTITLE -->
+        <p class="login-subtitle">
+
+            Login to continue using the AI House Price Prediction System
+
+        </p>
+
+        <!-- ERROR -->
+        {% if error %}
+
+            <div class="alert mb-4">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="post">
+
+            {% csrf_token %}
+
+            <!-- USERNAME -->
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Enter Username"
+                       required>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group mb-3">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                </span>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Enter Password"
+                       required>
+
+            </div>
+
+            <!-- EXTRA LINKS -->
+            <div class="extra-links">
+
+                <a href="#">
+                    Remember Me
+                </a>
+
+                <a href="#">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- BUTTON -->
+            <button class="login-btn mt-4">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+                Login Account
+
+            </button>
+
+        </form>
+
+        <!-- REGISTER -->
+        <div class="register-link">
+
+            Don’t have an account?
+
+            <a href="/accounts/register/">
+
+                Create Account
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

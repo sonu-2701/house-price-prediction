@@ -1,0 +1,368 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="dashboard-header mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="fw-bold text-white display-5">
+                📊 Prediction Dashboard
+            </h1>
+
+            <p class="text-light mt-3">
+                Monitor all your house price predictions,
+                compare results, and manage prediction history.
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+            <a href="/predict/" class="btn btn-warning btn-lg shadow">
+                🔮 New Prediction
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STATS SECTION -->
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+
+        <div class="stats-card shadow-sm">
+
+            <div>
+                <h6>Total Predictions</h6>
+                <h2>{{ predictions|length }}</h2>
+            </div>
+
+            <div class="stats-icon">
+                📈
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stats-card shadow-sm">
+
+            <div>
+                <h6>ML Models</h6>
+                <h2>2</h2>
+            </div>
+
+            <div class="stats-icon">
+                🤖
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stats-card shadow-sm">
+
+            <div>
+                <h6>Accuracy</h6>
+                <h2>95%</h2>
+            </div>
+
+            <div class="stats-icon">
+                🎯
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stats-card shadow-sm">
+
+            <div>
+                <h6>Fast Processing</h6>
+                <h2>⚡</h2>
+            </div>
+
+            <div class="stats-icon">
+                🚀
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLE CARD -->
+<div class="card dashboard-card shadow-lg border-0">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    🏡 Prediction History
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Your previously predicted house prices
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table custom-table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>📐 Area</th>
+                        <th>🛏 Bedrooms</th>
+                        <th>🛁 Bathrooms</th>
+                        <th>🏢 Floors</th>
+                        <th>🚗 Parking</th>
+                        <th>🏚 Age</th>
+                        <th>📍 Location</th>
+                        <th>💰 Price</th>
+                        <th>🤖 Model</th>
+                        <th>⚙ Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for p in predictions %}
+
+                    <tr>
+
+                        <td>
+                            <span class="badge bg-light text-dark p-2">
+                                {{ p.area }} sqft
+                            </span>
+                        </td>
+
+                        <td>{{ p.bedrooms }}</td>
+
+                        <td>{{ p.bathrooms }}</td>
+
+                        <td>{{ p.floors }}</td>
+
+                        <td>{{ p.parking }}</td>
+
+                        <td>{{ p.age }} yrs</td>
+
+                        <td>
+                            <span class="location-badge">
+                                {{ p.location }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <span class="price-tag">
+                                ₹{{ p.predicted_price|floatformat:2 }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="model-badge">
+                                {{ p.model_used }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="/delete/{{ p.id }}/"
+                               class="btn btn-danger btn-sm rounded-pill px-3">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="10" class="text-center py-5">
+
+                            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
+                                 width="120"
+                                 class="mb-3">
+
+                            <h4>No Predictions Yet</h4>
+
+                            <p class="text-muted">
+                                Start predicting house prices to see results here.
+                            </p>
+
+                            <a href="/predict/" class="btn btn-primary mt-2">
+                                🔮 Make Prediction
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="text-center mt-5 text-muted">
+
+    <small>
+        Django • Bootstrap • Machine Learning Dashboard
+    </small>
+
+</div>
+
+
+<!-- CUSTOM CSS -->
+<style>
+
+body{
+    background: #f4f7fb;
+}
+
+.dashboard-header{
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #2563eb
+    );
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.stats-card{
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.stats-card:hover{
+    transform: translateY(-8px);
+}
+
+.stats-card h6{
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.stats-card h2{
+    font-weight: bold;
+}
+
+.stats-icon{
+    font-size: 40px;
+}
+
+.dashboard-card{
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.custom-table thead{
+    background: #111827;
+    color: white;
+}
+
+.custom-table thead th{
+    padding: 18px;
+    border: none;
+    font-size: 14px;
+}
+
+.custom-table tbody tr{
+    transition: 0.3s;
+}
+
+.custom-table tbody tr:hover{
+    background: #f1f5f9;
+    transform: scale(1.01);
+}
+
+.custom-table td{
+    padding: 18px;
+    vertical-align: middle;
+}
+
+.price-tag{
+    background: #dcfce7;
+    color: #166534;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.model-badge{
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.location-badge{
+    background: #f3f4f6;
+    padding: 8px 14px;
+    border-radius: 30px;
+}
+
+.btn{
+    font-weight: 600;
+}
+
+.table-responsive{
+    border-radius: 15px;
+}
+
+</style>
+
+{% endblock %}

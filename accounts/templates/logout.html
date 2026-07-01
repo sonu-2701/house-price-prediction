@@ -1,0 +1,382 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background: linear-gradient(
+            135deg,
+            #0f172a,
+            #1e3a8a,
+            #2563eb
+        );
+        overflow-x: hidden;
+    }
+
+    /* MAIN WRAPPER */
+
+    .logout-wrapper{
+
+        min-height: 90vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        padding: 40px 15px;
+    }
+
+    /* BACKGROUND EFFECTS */
+
+    .bg-circle{
+
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(90px);
+
+        opacity: 0.25;
+
+        z-index: 0;
+    }
+
+    .circle1{
+
+        width: 260px;
+        height: 260px;
+
+        background: #ef4444;
+
+        top: 5%;
+        left: 10%;
+    }
+
+    .circle2{
+
+        width: 320px;
+        height: 320px;
+
+        background: #3b82f6;
+
+        bottom: 5%;
+        right: 10%;
+    }
+
+    /* LOGOUT CARD */
+
+    .logout-card{
+
+        width: 100%;
+        max-width: 650px;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(18px);
+
+        border-radius: 30px;
+
+        padding: 50px;
+
+        border: 1px solid rgba(255,255,255,0.18);
+
+        box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+
+        text-align: center;
+
+        color: white;
+
+        position: relative;
+
+        z-index: 2;
+
+        animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn{
+
+        from{
+
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to{
+
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    /* ICON */
+
+    .logout-icon{
+
+        width: 120px;
+        height: 120px;
+
+        margin: auto;
+        margin-bottom: 25px;
+
+        border-radius: 50%;
+
+        background: linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 50px;
+
+        color: white;
+
+        box-shadow: 0 10px 25px rgba(239,68,68,0.4);
+    }
+
+    /* TITLE */
+
+    .logout-title{
+
+        font-size: 42px;
+
+        font-weight: 700;
+
+        margin-bottom: 15px;
+    }
+
+    /* TEXT */
+
+    .logout-text{
+
+        font-size: 17px;
+
+        color: rgba(255,255,255,0.8);
+
+        margin-bottom: 35px;
+
+        line-height: 1.7;
+    }
+
+    /* BUTTON */
+
+    .login-btn{
+
+        padding: 14px 35px;
+
+        border: none;
+
+        border-radius: 15px;
+
+        background: linear-gradient(
+            135deg,
+            #f59e0b,
+            #2563eb
+        );
+
+        color: white;
+
+        font-size: 17px;
+
+        font-weight: 600;
+
+        text-decoration: none;
+
+        display: inline-block;
+
+        transition: 0.3s ease;
+    }
+
+    .login-btn:hover{
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+
+        color: white;
+    }
+
+    /* FEATURES */
+
+    .feature-box{
+
+        display: grid;
+
+        grid-template-columns: repeat(3,1fr);
+
+        gap: 15px;
+
+        margin-top: 40px;
+    }
+
+    .feature-item{
+
+        background: rgba(255,255,255,0.08);
+
+        padding: 16px;
+
+        border-radius: 16px;
+
+        transition: 0.3s;
+    }
+
+    .feature-item:hover{
+
+        transform: translateY(-4px);
+
+        background: rgba(255,255,255,0.14);
+    }
+
+    .feature-item i{
+
+        font-size: 28px;
+
+        margin-bottom: 10px;
+
+        color: #facc15;
+    }
+
+    .feature-item h6{
+
+        font-weight: 600;
+
+        margin-bottom: 6px;
+    }
+
+    .feature-item p{
+
+        font-size: 13px;
+
+        color: rgba(255,255,255,0.7);
+
+        margin-bottom: 0;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+        .logout-card{
+
+            padding: 35px 25px;
+        }
+
+        .logout-title{
+
+            font-size: 30px;
+        }
+
+        .feature-box{
+
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+
+
+<!-- LOGOUT SECTION -->
+<div class="container logout-wrapper">
+
+    <!-- BACKGROUND -->
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+
+    <!-- CARD -->
+    <div class="logout-card">
+
+        <!-- ICON -->
+        <div class="logout-icon">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="logout-title">
+
+            Logged Out Successfully
+
+        </h1>
+
+        <!-- TEXT -->
+        <p class="logout-text">
+
+            Thank you for using the AI Powered House Price Prediction System.
+            Your session has been securely closed successfully.
+
+        </p>
+
+        <!-- BUTTON -->
+        <a href="/accounts/login/"
+           class="login-btn">
+
+            <i class="bi bi-box-arrow-in-right"></i>
+
+            Login Again
+
+        </a>
+
+        <!-- FEATURES -->
+        <div class="feature-box">
+
+            <!-- ITEM -->
+            <div class="feature-item">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                <h6>
+                    Smart Predictions
+                </h6>
+
+                <p>
+                    AI based property price estimation system.
+                </p>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="feature-item">
+
+                <i class="bi bi-speedometer2"></i>
+
+                <h6>
+                    Fast Dashboard
+                </h6>
+
+                <p>
+                    Access real-time property prediction history.
+                </p>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="feature-item">
+
+                <i class="bi bi-house-heart-fill"></i>
+
+                <h6>
+                    Trusted Platform
+                </h6>
+
+                <p>
+                    Modern Django based secure prediction system.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

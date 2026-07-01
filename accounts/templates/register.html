@@ -1,0 +1,479 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+    body{
+        background: linear-gradient(
+            135deg,
+            #0f172a,
+            #1e3a8a,
+            #2563eb
+        );
+        overflow-x: hidden;
+    }
+
+    /* MAIN WRAPPER */
+
+    .register-wrapper{
+
+        min-height: 90vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        padding: 40px 15px;
+    }
+
+    /* BACKGROUND EFFECTS */
+
+    .bg-circle{
+
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(90px);
+
+        opacity: 0.25;
+
+        z-index: 0;
+    }
+
+    .circle1{
+
+        width: 280px;
+        height: 280px;
+
+        background: #f59e0b;
+
+        top: 5%;
+        left: 8%;
+    }
+
+    .circle2{
+
+        width: 340px;
+        height: 340px;
+
+        background: #3b82f6;
+
+        bottom: 5%;
+        right: 8%;
+    }
+
+    /* REGISTER CARD */
+
+    .register-card{
+
+        width: 100%;
+        max-width: 520px;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(18px);
+
+        border-radius: 30px;
+
+        padding: 45px;
+
+        border: 1px solid rgba(255,255,255,0.18);
+
+        box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+
+        color: white;
+
+        position: relative;
+
+        z-index: 2;
+
+        animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn{
+
+        from{
+
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to{
+
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    /* ICON */
+
+    .register-icon{
+
+        width: 105px;
+        height: 105px;
+
+        background: linear-gradient(
+            135deg,
+            #f59e0b,
+            #2563eb
+        );
+
+        margin: auto;
+        margin-bottom: 25px;
+
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 45px;
+
+        color: white;
+
+        box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+    }
+
+    /* TITLE */
+
+    .register-title{
+
+        text-align: center;
+
+        font-size: 40px;
+
+        font-weight: 700;
+
+        margin-bottom: 10px;
+    }
+
+    .register-subtitle{
+
+        text-align: center;
+
+        color: rgba(255,255,255,0.75);
+
+        margin-bottom: 35px;
+
+        font-size: 15px;
+    }
+
+    /* INPUT GROUP */
+
+    .input-group{
+
+        overflow: hidden;
+
+        border-radius: 15px;
+    }
+
+    .input-group-text{
+
+        background: rgba(255,255,255,0.15);
+
+        border: none;
+
+        color: white;
+
+        padding: 14px 18px;
+    }
+
+    .form-control{
+
+        border: none;
+
+        background: rgba(255,255,255,0.12);
+
+        color: white;
+
+        padding: 14px;
+
+        font-size: 15px;
+    }
+
+    .form-control::placeholder{
+
+        color: rgba(255,255,255,0.6);
+    }
+
+    .form-control:focus{
+
+        background: rgba(255,255,255,0.18);
+
+        color: white;
+
+        box-shadow: none;
+    }
+
+    /* BUTTON */
+
+    .register-btn{
+
+        width: 100%;
+
+        border: none;
+
+        border-radius: 15px;
+
+        padding: 14px;
+
+        font-size: 17px;
+
+        font-weight: 600;
+
+        background: linear-gradient(
+            135deg,
+            #f59e0b,
+            #2563eb
+        );
+
+        color: white;
+
+        transition: 0.3s ease;
+    }
+
+    .register-btn:hover{
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+    }
+
+    /* LOGIN LINK */
+
+    .login-link{
+
+        text-align: center;
+
+        margin-top: 28px;
+
+        color: rgba(255,255,255,0.8);
+
+        font-size: 15px;
+    }
+
+    .login-link a{
+
+        color: #facc15;
+
+        text-decoration: none;
+
+        font-weight: 600;
+    }
+
+    .login-link a:hover{
+
+        text-decoration: underline;
+    }
+
+    /* ALERT */
+
+    .alert{
+
+        border-radius: 14px;
+
+        background: rgba(239,68,68,0.15);
+
+        border: 1px solid rgba(239,68,68,0.3);
+
+        color: white;
+    }
+
+    /* FEATURES */
+
+    .feature-box{
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 15px;
+
+        margin-top: 30px;
+    }
+
+    .feature-item{
+
+        background: rgba(255,255,255,0.08);
+
+        border-radius: 15px;
+
+        padding: 14px;
+
+        text-align: center;
+
+        font-size: 14px;
+
+        color: rgba(255,255,255,0.9);
+
+        transition: 0.3s;
+    }
+
+    .feature-item:hover{
+
+        background: rgba(255,255,255,0.15);
+
+        transform: translateY(-3px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+        .register-card{
+
+            padding: 35px 25px;
+        }
+
+        .register-title{
+
+            font-size: 32px;
+        }
+
+        .feature-box{
+
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+
+
+<!-- REGISTER SECTION -->
+<div class="container register-wrapper">
+
+    <!-- BACKGROUND EFFECT -->
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+
+    <!-- REGISTER CARD -->
+    <div class="register-card">
+
+        <!-- ICON -->
+        <div class="register-icon">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+        </div>
+
+        <!-- TITLE -->
+        <h2 class="register-title">
+
+            Create Account
+
+        </h2>
+
+        <!-- SUBTITLE -->
+        <p class="register-subtitle">
+
+            Join the AI Powered House Price Prediction Platform
+
+        </p>
+
+        <!-- ERROR -->
+        {% if error %}
+
+            <div class="alert mb-4">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="post">
+
+            {% csrf_token %}
+
+            <!-- USERNAME -->
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Choose Username"
+                       required>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                </span>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Create Password"
+                       required>
+
+            </div>
+
+            <!-- BUTTON -->
+            <button class="register-btn">
+
+                <i class="bi bi-person-check-fill"></i>
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <!-- FEATURES -->
+        <div class="feature-box">
+
+            <div class="feature-item">
+                🤖 AI Predictions
+            </div>
+
+            <div class="feature-item">
+                📊 Smart Dashboard
+            </div>
+
+            <div class="feature-item">
+                ⚡ Fast Results
+            </div>
+
+            <div class="feature-item">
+                🏡 Property Insights
+            </div>
+
+        </div>
+
+        <!-- LOGIN LINK -->
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="/accounts/login/">
+
+                Login Here
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

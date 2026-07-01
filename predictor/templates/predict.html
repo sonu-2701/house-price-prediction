@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="predict-hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-6 mb-5 mb-lg-0">
+
+                <span class="badge bg-warning text-dark px-3 py-2 mb-3">
+                    AI Based Prediction System
+                </span>
+
+                <h1 class="display-4 fw-bold text-white mb-4">
+                    Predict Your
+                    <span class="text-warning">
+                        Dream House Price
+                    </span>
+                </h1>
+
+                <p class="lead text-light mb-4">
+                    Enter property details and get instant
+                    Machine Learning based house price predictions
+                    with high accuracy.
+                </p>
+
+                <!-- FEATURES -->
+                <div class="feature-box">
+
+                    <div class="feature-item">
+                        ✅ Fast Predictions
+                    </div>
+
+                    <div class="feature-item">
+                        🤖 AI Powered Models
+                    </div>
+
+                    <div class="feature-item">
+                        📊 Accurate Price Estimation
+                    </div>
+
+                    <div class="feature-item">
+                        ⚡ Real-Time Results
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE FORM -->
+            <div class="col-lg-6">
+
+                <div class="prediction-card shadow-lg">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="fw-bold">
+                            🏡 House Price Prediction
+                        </h2>
+
+                        <p class="text-muted">
+                            Fill all details carefully
+                        </p>
+
+                    </div>
+
+                    {% if error %}
+
+                        <div class="alert alert-danger rounded-4">
+                            {{ error }}
+                        </div>
+
+                    {% endif %}
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <!-- AREA -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    📐 Area (sqft)
+                                </label>
+
+                                <input
+                                    class="form-control custom-input"
+                                    type="number"
+                                    name="area"
+                                    placeholder="Enter area"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- BEDROOM -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    🛏 Bedrooms
+                                </label>
+
+                                <input
+                                    class="form-control custom-input"
+                                    type="number"
+                                    name="bedrooms"
+                                    placeholder="No. of bedrooms"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- BATHROOM -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    🛁 Bathrooms
+                                </label>
+
+                                <input
+                                    class="form-control custom-input"
+                                    type="number"
+                                    name="bathrooms"
+                                    placeholder="No. of bathrooms"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- FLOORS -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    🏢 Floors
+                                </label>
+
+                                <input
+                                    class="form-control custom-input"
+                                    type="number"
+                                    name="floors"
+                                    placeholder="Total floors"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- PARKING -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    🚗 Parking
+                                </label>
+
+                                <select
+                                    class="form-select custom-input"
+                                    name="parking"
+                                >
+                                    <option value="1">
+                                        Yes
+                                    </option>
+
+                                    <option value="0">
+                                        No
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- AGE -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    🏚 House Age
+                                </label>
+
+                                <input
+                                    class="form-control custom-input"
+                                    type="number"
+                                    name="age"
+                                    placeholder="Years old"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- LOCATION -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    📍 Location
+                                </label>
+
+                                <select
+                                    class="form-select custom-input"
+                                    name="location"
+                                >
+
+                                    <option value="2">
+                                        Urban
+                                    </option>
+
+                                    <option value="1">
+                                        Suburban
+                                    </option>
+
+                                    <option value="0">
+                                        Rural
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- MODEL -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    🤖 ML Model
+                                </label>
+
+                                <select
+                                    class="form-select custom-input"
+                                    name="model"
+                                >
+
+                                    <option value="lr">
+                                        Linear Regression
+                                    </option>
+
+                                    <option value="rf">
+                                        Random Forest
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button class="btn predict-btn w-100">
+
+                            🔮 Predict House Price
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFO SECTION -->
+<section class="container py-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="info-card shadow-sm">
+
+                <div class="info-icon">
+                    🤖
+                </div>
+
+                <h4>
+                    Smart AI Models
+                </h4>
+
+                <p>
+                    Uses advanced Machine Learning algorithms
+                    for better prediction accuracy.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="info-card shadow-sm">
+
+                <div class="info-icon">
+                    ⚡
+                </div>
+
+                <h4>
+                    Instant Results
+                </h4>
+
+                <p>
+                    Get real-time house price prediction
+                    within seconds.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="info-card shadow-sm">
+
+                <div class="info-icon">
+                    📊
+                </div>
+
+                <h4>
+                    Data Driven
+                </h4>
+
+                <p>
+                    Trained on housing datasets
+                    for realistic valuation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOM CSS -->
+<style>
+
+body{
+    background: #f4f7fb;
+}
+
+.predict-hero{
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #2563eb
+    );
+    padding: 80px 0;
+}
+
+.feature-box{
+    display: grid;
+    gap: 15px;
+}
+
+.feature-item{
+    background: rgba(255,255,255,0.12);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+}
+
+.prediction-card{
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+}
+
+.custom-input{
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid #dbeafe;
+    transition: 0.3s;
+}
+
+.custom-input:focus{
+    border-color: #2563eb;
+    box-shadow: 0 0 10px rgba(37,99,235,0.2);
+}
+
+.predict-btn{
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.predict-btn:hover{
+    transform: translateY(-3px);
+    color: white;
+}
+
+.info-card{
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.info-card:hover{
+    transform: translateY(-10px);
+}
+
+.info-icon{
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+label{
+    color: #1e293b;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- RESULT HERO SECTION -->
+<section class="result-section d-flex align-items-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="result-card shadow-lg">
+
+                    <!-- SUCCESS ICON -->
+                    <div class="success-animation">
+
+                        <div class="success-circle">
+                            ✅
+                        </div>
+
+                    </div>
+
+                    <!-- TITLE -->
+                    <div class="text-center">
+
+                        <span class="badge bg-success px-4 py-2 mb-3">
+                            Prediction Completed
+                        </span>
+
+                        <h1 class="fw-bold result-title">
+                            🏡 Predicted House Price
+                        </h1>
+
+                        <p class="text-muted mt-3">
+                            Your property price has been successfully estimated
+                            using our Machine Learning prediction system.
+                        </p>
+
+                    </div>
+
+                    <!-- PRICE DISPLAY -->
+                    <div class="price-container text-center my-5">
+
+                        <h2 class="price-label">
+                            Estimated Price
+                        </h2>
+
+                        <h1 class="price-value">
+                            ₹ {{ price }}
+                        </h1>
+
+                    </div>
+
+                    <!-- MODEL INFO -->
+                    <div class="model-section">
+
+                        <div class="model-box">
+
+                            <div class="model-icon">
+                                🤖
+                            </div>
+
+                            <div>
+
+                                <h5 class="mb-1">
+                                    Machine Learning Model
+                                </h5>
+
+                                <p class="mb-0 text-muted">
+                                    {{ model }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FEATURES -->
+                    <div class="row mt-5 g-4">
+
+                        <div class="col-md-4">
+
+                            <div class="feature-card">
+
+                                <div class="feature-icon">
+                                    ⚡
+                                </div>
+
+                                <h5>Fast Prediction</h5>
+
+                                <p>
+                                    Instant AI powered results
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="feature-card">
+
+                                <div class="feature-icon">
+                                    📊
+                                </div>
+
+                                <h5>Data Driven</h5>
+
+                                <p>
+                                    Based on trained housing datasets
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="feature-card">
+
+                                <div class="feature-icon">
+                                    🎯
+                                </div>
+
+                                <h5>Accurate Output</h5>
+
+                                <p>
+                                    Smart prediction algorithms
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="text-center mt-5">
+
+                        <a href="/predict/"
+                           class="btn btn-primary btn-lg px-5 py-3 me-3 custom-btn">
+
+                            🔮 Predict Again
+
+                        </a>
+
+                        <a href="/dashboard/"
+                           class="btn btn-outline-dark btn-lg px-5 py-3 custom-btn">
+
+                            📊 Dashboard
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOM CSS -->
+<style>
+
+body{
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe,
+        #f8fafc
+    );
+}
+
+.result-section{
+    min-height: 100vh;
+    padding: 60px 0;
+}
+
+.result-card{
+    background: white;
+    border-radius: 35px;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::before{
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+    background: rgba(37,99,235,0.08);
+    border-radius: 50%;
+}
+
+.result-card::after{
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 220px;
+    height: 220px;
+    background: rgba(34,197,94,0.08);
+    border-radius: 50%;
+}
+
+.success-animation{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.success-circle{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(34,197,94,0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.08);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+
+}
+
+.result-title{
+    font-size: 42px;
+    color: #0f172a;
+}
+
+.price-container{
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    border-radius: 30px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(37,99,235,0.25);
+}
+
+.price-label{
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.price-value{
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.model-section{
+    margin-top: 40px;
+}
+
+.model-box{
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.model-icon{
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #dbeafe,
+        #bfdbfe
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.feature-card{
+    background: #f8fafc;
+    border-radius: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.feature-card:hover{
+    transform: translateY(-8px);
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.feature-icon{
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.custom-btn{
+    border-radius: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.custom-btn:hover{
+    transform: translateY(-3px);
+}
+
+@media(max-width:768px){
+
+    .result-card{
+        padding: 30px;
+    }
+
+    .price-value{
+        font-size: 40px;
+    }
+
+    .result-title{
+        font-size: 30px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
